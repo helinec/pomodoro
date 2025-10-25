@@ -1,0 +1,27 @@
+body {
+  font-family: f;
+  text-align: center;
+  margin-top: 100px;
+  background: #f0d4ea;
+}
+
+#timer {
+  font-size: 5rem;
+  margin: 20px;
+}
+
+button {
+  margin: 10px;
+  padding: 10px 20px;
+  font-size: 1.2rem;
+  font-family: f;
+  border: none;
+  border-radius: 8px;
+  background-color: #97c1cf;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #8ab7c0;
+}
