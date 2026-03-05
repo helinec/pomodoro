@@ -1,13 +1,16 @@
-let minutes = 25;
+let minutesChosen = 25;
 let seconds = 0;
 let isPaused = false;
 let timer = null;
 
 document.addEventListener("DOMContentLoaded", () => {
+  const chooseTimeSelect = document.getElementById("change-timer");
   const startBtn = document.getElementById("start");
   const pauseBtn = document.getElementById("pause");
   const resetBtn = document.getElementById("reset");
 
+
+  chooseTimeSelect.addEventListener("click", changeTimer);
   startBtn.addEventListener("click", startTimer);
   pauseBtn.addEventListener("click", () => {
     pauseTimer();
@@ -27,6 +30,15 @@ function startTimer() {
   timer = setInterval(updatePage, 1000);
 }
 
+function changeTimer() {
+  if (minutesChosen === 25) {
+    minutesChosen = 15;
+  } else {
+    minutesChosen = 25;
+  }
+  document.title = `Pomodoro Timer - ${minutesChosen} minutes`;
+  resetTimer();
+}
 function pauseTimer() {
   isPaused = !isPaused;
 }
@@ -34,7 +46,7 @@ function pauseTimer() {
 function resetTimer() {
   clearInterval(timer);
   timer = null;
-  minutes = 25;
+  minutes = minutesChosen;
   seconds = 0;
   isPaused = false;
   updateTimerDisplay();
